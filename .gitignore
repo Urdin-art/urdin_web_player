@@ -1,0 +1,6 @@
+
+# Ignore Content folder
+Content/
+
+# Ignore .env file
+.env

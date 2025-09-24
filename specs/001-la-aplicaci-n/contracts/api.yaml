@@ -1,0 +1,130 @@
+openapi: 3.0.0
+info:
+  title: Urdin Web Player API
+  version: 1.0.0
+paths:
+  /api/config:
+    get:
+      summary: Get the application configuration
+      parameters:
+        - name: config
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Application configuration
+  /api/playlist:
+    get:
+      summary: Get a playlist
+      parameters:
+        - name: playlist
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A playlist
+  /api/song:
+    get:
+      summary: Get a single song
+      parameters:
+        - name: song
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A single song
+  /api/stats:
+    post:
+      summary: Record a statistic
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Statistic recorded
+  /api/admin/login:
+    post:
+      summary: Login to the backend
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Login successful
+  /api/admin/songs:
+    get:
+      summary: Get all songs
+      responses:
+        '200':
+          description: A list of all songs
+    post:
+      summary: Create a new song
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Song'
+      responses:
+        '201':
+          description: Song created
+  /api/admin/songs/{id}:
+    put:
+      summary: Update a song
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Song'
+      responses:
+        '200':
+          description: Song updated
+    delete:
+      summary: Delete a song
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Song deleted
+
+components:
+  schemas:
+    Song:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        author:
+          type: string
+        album:
+          type: string
+        duration:
+          type: number
+        mp3_path:
+          type: string
+        jpg_path:
+          type: string
+        mp4_path:
+          type: string
+        png_path:
+          type: string
+        vtt_path:
+          type: string

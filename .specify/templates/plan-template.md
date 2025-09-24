@@ -47,7 +47,11 @@
 ## Constitution Check
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- **I. Modular and Configurable Architecture**: Does the design rely on external JSON files for configuration? Are URL parameter overrides handled correctly?
+- **II. Rich User Experience**: Does the plan account for a responsive, modern UI with all specified interactive elements and animations?
+- **III. Data-Driven Content**: Is all content (songs, UI text, themes) managed via structured data files? Is the master song list used as a single source of truth?
+- **IV. Robustness and Graceful Degradation**: Does the plan include strategies for handling missing files and backend service failures without crashing?
+- **V. Comprehensive Backend Management**: Does the design include the necessary backend components for content, configuration, and analytics management?
 
 ## Project Structure
 
@@ -209,4 +213,4 @@ ios/ or android/
 - [ ] Complexity deviations documented
 
 ---
-*Based on Constitution v2.1.1 - See `/memory/constitution.md`*
+*Based on Constitution v1.0.0 - See `/.specify/memory/constitution.md`*
